@@ -123,6 +123,7 @@ function displayUser(user) {
   `;
 }
 
+
 function displayPlans() {
   const plannedPosts = document.querySelector('#planned-posts');
   const plans = contentPlanner.getPlans();
@@ -133,16 +134,21 @@ function displayPlans() {
     const planCard = document.createElement('article');
     planCard.classList.add('planned-post');
 
-    planCard.innerHTML = `
-      <h3>${plan.idea}</h3>
-      <p>Publication date: ${plan.date}</p>
-      <button class="delete-plan" data-id="${plan.id}">
-        Delete
-      </button>
-    `;
+    const idea = document.createElement('h3');
+    idea.textContent = plan.idea;
+
+    const date = document.createElement('p');
+    date.textContent = `Publication date: ${plan.date}`;
+
+    const deleteButton = document.createElement('button');
+    deleteButton.classList.add('delete-plan');
+    deleteButton.textContent = 'Delete';
+
+    planCard.appendChild(idea);
+    planCard.appendChild(date);
+    planCard.appendChild(deleteButton);
 
     plannedPosts.appendChild(planCard);
-    const deleteButton = planCard.querySelector('.delete-plan');
 
     deleteButton.addEventListener('click', () => {
       contentPlanner.removePlan(plan.id);
@@ -150,6 +156,7 @@ function displayPlans() {
     });
   });
 }
+
 
 function setupPlanner() {
   const ideaInput = document.querySelector('#post-idea');
