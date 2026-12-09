@@ -56,9 +56,10 @@ h1, h2, h3, h4, h5, h6 {
 
 .logo-name img {
   display: block;
-  max-width: 100%;
+  max-width: 80%;
   height: auto;
   margin: 0 auto 16px;
+  border-radius: 60px;
 }
 
 .logo-name h1 {
