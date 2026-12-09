@@ -5,108 +5,194 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta name="description"
-      content="S.M.A.C.K. helps businesses understand and analyze their social media content performance."/>
+    <meta
+      name="description"
+      content="S.M.A.C.K. helps businesses understand and analyze their social media content performance."
+    />
 
     <title>S.M.A.C.K. | Social Media Analytics</title>
 
-    <script type="module" src="/src/main.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Ubuntu:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
 
   <body>
+    <div class="app-layout">
 
-    <div id="app"></div>
+      <!-- Sidebar -->
       <aside class="sidebar">
+
         <div class="logo-name">
-          <img src="" alt="logo-img">
-          <h1>S.M.A.C.K</h1>
+          <h1>S.M.A.C.K.</h1>
         </div>
 
-        <nav class="navigation">
-          <a href="#">Dashboard</a></li>
-          <a href="#">Content</a></li>
-          <a href="#">Analytics</a></li>
-          <a href="#">Planner</a></li>
-          <a href="#">Profiles</a></li>
-
-          <a href="#">Settings</a></li>
+        <nav class="navigation" aria-label="Main navigation">
+          <a href="#dashboard" class="active">Dashboard</a>
+          <a href="#content">Content</a>
+          <a href="#analytics">Analytics</a>
+          <a href="#planner">Planner</a>
+          <a href="#profiles">Profiles</a>
         </nav>
 
         <div class="sidebar-bottom">
-          <a href="#">Setttings</a>
+          <a href="#">Settings</a>
         </div>
-      </aside>
-      
-      <main>
-        <header>
 
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+
+        <header class="top-header">
           <h2>@Your Company</h2>
 
           <div class="profile">
-            <img src="#" alt="profile-img">
+            <div class="profile-avatar" aria-hidden="true">U</div>
             <p>Profile name</p>
           </div>
         </header>
 
-        <section class="dashboard-heading">
-          <h1>Dashboard</h1>
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="page-section active">
+
+          <section class="dashboard-heading">
+            <h1>Dashboard</h1>
+          </section>
+
+          <section class="metrics" aria-label="Social media statistics">
+
+            <article class="metric-card">
+              <span class="metric-icon" aria-hidden="true">▥</span>
+              <h2>Total Posts</h2>
+              <p id="total-posts">120</p>
+            </article>
+
+            <article class="metric-card">
+              <span class="metric-icon" aria-hidden="true">♥</span>
+              <h2>Likes</h2>
+              <p id="total-likes">10.8K</p>
+            </article>
+
+            <article class="metric-card">
+              <span class="metric-icon" aria-hidden="true">▰</span>
+              <h2>Dislikes</h2>
+              <p id="total-dislikes">1.1K</p>
+            </article>
+
+            <article class="metric-card">
+              <span class="metric-icon" aria-hidden="true">◉</span>
+              <h2>Views</h2>
+              <p id="total-views">25.8K</p>
+            </article>
+
+          </section>
+
+          <section class="dashboard-panels">
+
+            <article class="panel performance">
+              <h2>Performance</h2>
+              <div id="performance-chart"></div>
+            </article>
+
+            <article class="panel top-content">
+              <h2>Top Content</h2>
+              <div id="top-content"></div>
+            </article>
+
+          </section>
+
+        </section>
+        <!-- End Dashboard -->
+
+        <!-- Content Section -->
+        <section id="content" class="page-section">
+
+          <div class="section-heading">
+            <h2>Content</h2>
+            <p>Explore your social media posts.</p>
+          </div>
+
+          <div class="panel">
+            <h3>Your Recent Posts</h3>
+            <div id="content-posts"></div>
+          </div>
+
         </section>
 
-        <!-- Static cards-->
-         <section class="metrics" aria-label="Social Media statistics">
+        <!-- Analytics Section -->
+        <section id="analytics" class="page-section">
 
-          <article class="metric-card">
-            <span class="metric-icon" aria-hidden="true">▥</span>
-            <h2>Total Posts</h2>
-            <p id="total-posts">120</p>
-          </article>
+          <div class="section-heading">
+            <h2>Analytics</h2>
+            <p>Understand how your content is performing.</p>
+          </div>
 
-          <article class="metric-card">
-            <span class="metric-icon" aria-hidden="true">♥</span>
-            <h2>Likes</h2>
-            <p id="likes">10.8k</p>
-          </article>
+          <div class="panel">
+            <h3>Post Performance</h3>
+            <p>
+              Review likes, dislikes, and views to understand your
+              content engagement.
+            </p>
+            <div id="analytics-chart"></div>
+          </div>
 
-          <article class="metric-card">
-            <span class="metric-icon" aria-hidden="true">▰</span>
-            <h2>Comments</h2>
-            <p id="total-comments">1.1K</p>
-          </article>
+        </section>
 
-          <article class="metric-card">
-            <span class="metric-icon" aria-hidden="true">◉</span>
-            <h2>Views</h2>
-            <p id="total-views">25.8K</p>
-          </article>
-         </section>
+        <!-- Planner Section -->
+        <section id="planner" class="page-section">
 
-         <!-- Dashboard panels -->
+          <div class="section-heading">
+            <h2>Content Planner</h2>
+            <p>Organize your upcoming content ideas.</p>
+          </div>
 
-         <section class="dashboard-panels">
+          <div class="planner-form">
 
-          <article class="panel-performance">
-            <h2>Peformance</h2>
+            <input
+              type="text"
+              id="post-idea"
+              placeholder="Enter a content idea..."
+              aria-label="Content idea"
+            />
 
-            <div id="performance-chart">
+            <input
+              type="date"
+              id="post-date"
+              aria-label="Publication date"
+            />
 
-            </div>
-          </article>
+            <button type="button" id="add-plan">
+              Add Plan
+            </button>
 
-          <article class="panel-top-content">
-            <h2>Top content</h2>
+          </div>
 
-            <div id="top-content">
+          <div id="planned-posts"></div>
 
-            </div>
-          </article>
+        </section>
 
-         </section>
+
+        <section id="profiles" class="page-section">
+
+          <div class="section-heading">
+            <h2>Profiles</h2>
+            <p>Manage your business profile information.</p>
+          </div>
+
+          <div class="panel">
+            <h3>Profile Information</h3>
+            <div id="profile-details"></div>
+          </div>
+
+        </section>
 
       </main>
-  
+    </div>
 
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
